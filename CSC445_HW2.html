@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSC 445 HW 1</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+</head>
+<body>
+
+<canvas id="myChart1" style="width:100%;max-width:600px"></canvas>
+
+<script>
+  const xValues1 = [1, 8, 64];
+  const yValues1a = [27.40, 42.45, 43.78];
+
+  const yValues1b = [43.87 ,43.4, 28.83];
+
+
+  const dataPoints1a = xValues1.map((x, index) => ({ x: x, y: yValues1a[index] }));
+  const dataPoints1b = xValues1.map((x, index) => ({ x: x, y: yValues1b[index] }));
+
+  new Chart("myChart1", {
+    type: "line",
+    data: {
+      datasets: [
+        {
+          label: "Laptop to Pi",
+          fill: false,
+          lineTension: 0,
+          backgroundColor: "rgba(0,0,255,1.0)",
+          borderColor: "rgba(0,0,255,1.0)",
+          data: dataPoints1a,
+          pointRadius: 5,
+          pointBackgroundColor: "rgba(0,0,255,1.0)"
+        },
+        {
+          label: "Moxie to Pi",
+          fill: false,
+          lineTension: 0,
+          backgroundColor: "rgb(143,3,3)",
+          borderColor: "rgb(143,3,3)",
+          data: dataPoints1b,
+          pointRadius: 5,
+          pointBackgroundColor: "rgb(143,3,3)"
+        },
+      ]
+    },
+    options: {
+      title: {
+        display: true,
+        text: 'No Drops',
+        fontSize: 18,
+        fontColor: 'black',
+        fontStyle: 'bold',
+        padding: 20
+      },
+      legend: { display: true },
+      scales: {
+        xAxes: [{
+          type: "linear",
+          position: "bottom",
+          ticks: {
+            min: 0,
+            max: 70,
+            stepSize: 10
+          },
+          scaleLabel: {
+            display: true,
+            labelString: 'Window Size'
+          }
+        }],
+        yAxes: [{
+          ticks: {
+            min: 0
+          },
+          scaleLabel: {
+            display: true,
+            labelString: 'Throughput (KB/s)'
+          }
+        }]
+      }
+    }
+  });
+</script>
+
+<canvas id="myChart2" style="width:100%;max-width:600px; margin-top: 50px;"></canvas>
+
+<script>
+  const xValues2a = [1, 8, 64];
+
+
+  const yValues2a = [43.75, 41.2, 17.58];
+  const yValues2b = [25.53, 17.69, 26.19];
+
+  const dataPoints2a = xValues2a.map((x, index) => ({ x: x, y: yValues2a[index] }));
+  const dataPoints2b = xValues2a.map((x, index) => ({ x: x, y: yValues2b[index] }));
+
+
+  new Chart("myChart2", {
+    type: "line",
+    data: {
+      datasets: [
+        {
+          label: "Laptop to Pi",
+          fill: false,
+          lineTension: 0,
+          backgroundColor: "rgba(0,0,255,1.0)",
+          borderColor: "rgba(0,0,255,1.0)",
+          data: dataPoints2a,
+          pointRadius: 5,
+          pointBackgroundColor: "rgba(0,0,255,1.0)",
+
+        },
+        {
+          label: "Moxie to Pi",
+          fill: false,
+          lineTension: 0,
+          backgroundColor: "rgb(143,3,3)",
+          borderColor: "rgb(143,3,3)",
+          data: dataPoints2b,
+          pointRadius: 5,
+          pointBackgroundColor: "rgb(143,3,3)"
+        },
+      ]
+    },
+    options: {
+      title: {
+        display: true,
+        text: 'Drop',
+        fontSize: 18,
+        fontColor: 'black',
+        fontStyle: 'bold',
+        padding: 20
+      },
+      legend: { display: true },
+      scales: {
+        xAxes: [{
+          type: "linear",
+          position: "bottom",
+          ticks: {
+            min: 0,
+            max: 70,
+            stepSize: 10
+          },
+          scaleLabel: {
+            display: true,
+            labelString: 'Window Size'
+          }
+        }],
+
+        yAxes: [{
+          ticks: {
+            min: 0,
+
+          },
+          scaleLabel: {
+            display: true,
+            labelString: 'Throughput (KB/s)'
+          }
+        }]
+      }
+    }
+  });
+
+</script>
+
+
+</body>
+</html>
